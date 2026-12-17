@@ -1,7 +1,7 @@
 /* Offline support, cache first: the app opens straight from the saved copy (instant, works with no
    signal) and checks for a newer version in the background. When something changed, open pages get
    an 'updated' message and show a "New version ready" prompt. */
-const CACHE = 'studyapp-v9';
+const CACHE = 'studyapp-v10';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'vendor/marked.min.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

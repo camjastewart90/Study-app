@@ -434,3 +434,27 @@ kbd { display: none; font: 600 11px/1 var(--sans); min-width: 20px; padding: 4px
 .page-tag.flash { background: var(--accent); color: #fff; transition: background 1.5s; }
 .miss-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 600; color: var(--muted); margin: 14px 6px 8px; }
 .miss-head a { white-space: nowrap; text-decoration: none; }
+
+/* ---------- PIN lock ---------- */
+.lock { display: none; }
+.locked .lock {
+  display: flex; position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+  align-items: center; justify-content: center; padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+}
+.locked body { overflow: hidden; }
+.lock-inner { width: 100%; max-width: 300px; text-align: center; }
+.lock h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin: 0 0 6px; color: var(--text); }
+.lock-sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+.lock-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 30px; }
+.lock-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); transition: background .12s, border-color .12s; }
+.lock-dots i.on { background: var(--accent); border-color: var(--accent); }
+.lock-dots.shake { animation: shake .35s; }
+.lock-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; justify-items: center; }
+.lock-pad button {
+  width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--glass-border);
+  background: var(--surface-2); color: var(--text); font: 500 26px var(--sans);
+  -webkit-tap-highlight-color: transparent; cursor: pointer; touch-action: manipulation;
+}
+.lock-pad button:active { background: var(--accent); color: #fff; }
+.lock-pad button[data-k="del"] { background: none; border-color: transparent; font-size: 22px; color: var(--muted); }
+.lock-note { margin: 26px 0 0; color: var(--muted); font-size: 13px; }
