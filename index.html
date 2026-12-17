@@ -17,9 +17,58 @@
     var t = 'dark'; // dark is the default until the user picks light
     try { t = localStorage.getItem('studyapp.theme') || t; } catch (e) {}
     document.documentElement.dataset.theme = t;
+    // PIN gate: a light lock, not real security. Unlock is remembered on this device.
+    var u = false;
+    try { u = localStorage.getItem('studyapp.unlocked') === '1'; } catch (e) {}
+    if (!u) document.documentElement.classList.add('locked');
   </script>
 </head>
 <body>
+  <div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-inner">
+      <h2 id="lock-title">SO Study Guide</h2>
+      <p class="lock-sub">Enter PIN</p>
+      <div class="lock-dots" id="lock-dots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+      <div class="lock-pad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <span></span><button data-k="0">0</button><button data-k="del" aria-label="Delete">&#9003;</button>
+      </div>
+      <p class="lock-note">Same pin as pumper phones</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, lock = document.getElementById('lock');
+      if (!root.classList.contains('locked')) { lock.remove(); return; }
+      var dots = document.getElementById('lock-dots'), pin = '';
+      function draw() { [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i < pin.length); }); }
+      function press(k) {
+        if (k === 'del') pin = pin.slice(0, -1);
+        else if (pin.length < 4) pin += k;
+        draw();
+        if (pin.length < 4) return;
+        if (pin === '4444') {
+          try { localStorage.setItem('studyapp.unlocked', '1'); } catch (e) {}
+          root.classList.remove('locked'); lock.remove();
+          document.removeEventListener('keydown', onKey);
+        } else {
+          dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake');
+          if (navigator.vibrate) navigator.vibrate(120);
+          setTimeout(function () { pin = ''; draw(); }, 350);
+        }
+      }
+      function onKey(e) {
+        if (/^[0-9]$/.test(e.key)) press(e.key);
+        else if (e.key === 'Backspace') press('del');
+      }
+      lock.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-k]'); if (b) press(b.dataset.k);
+      });
+      document.addEventListener('keydown', onKey);
+    })();
+  </script>
   <header class="topbar">
     <button class="icon-btn" id="back" aria-label="Back" hidden>
       <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
